@@ -177,7 +177,40 @@
 
 Реализация слоя бизнес-логики располагается в пакете [recruitment.models](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/main/java/recruitment/models) и содержит классы, описанные выше, а также методы, соответствующие каждому из классов.
 
-В качестве слоя хранения использовался паттерн репозиторий с хранением объектов в памяти, реaлизованный в пакете [recruitment.repository](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/main/java/recruitment/repository). Каждой роли соответсвует свой репозиторий, для остальных сущностей используется унифицированный [EntityRepository](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/main/java/recruitment/repository/EntityRepository.java).
+В качестве слоя хранения использовался паттерн репозиторий с хранением объектов в памяти, реaлизованный в пакете [recruitment.repository](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/main/java/recruitment/repository). Каждой роли соответсвует свой репозиторий, для остальных сущностей используется унифицированный [EntityRepository](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/main/java/recruitment/repository/EntityRepository.java). Репозитории реализованы с использованием паттерна одиночка (singleton).
 
 Для каждого класса бизнес-логики были написаны соответствующие [тесты](
 https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/test/java/recruitment/models). Отдельно тестируются [бизнес-процессы](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/test/java/recruitment/models/BusinessProcessesTests.java).
+
+## 8. Проектирование слоя источников данных (выбор архитектурного шаблона уровня доступа к данным: DB + внешний сервис)    
+
+На основе сущностей, используемых в системе, спроектирована схема БД, которая представлена ниже:       
+
+![database](https://github.com/ppzhuk/staff-recruitment-system/blob/master/database/scheme.PNG)
+
+Общее соответствие между сущностями и таблицами:        
+
+Класс Person - таблица person;          
+Класс Manager - таблица manager;         
+Класс Employer - таблица employer;           
+Класс Applicant - таблица applicant;           
+Класс Mark - таблица mark;          
+Класс Resume - таблица resume и types;           
+Класс Vacancy - таблица vacancy;        
+Класс Interview - таблица interview;           
+
+Для корректного отображения объектов из системы в базу данных используется паттерн - Поле первичного ключа (Identity Field). Каждому объекту бизнес-логики добавлено поле ID.
+
+В качестве основного способа объектно-реляционного отображения используются [преобразователи данных](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/main/java/recruitment/mappers) (data mappers). Каждая сущность имеет собственный маппер и отображается в соответствующую таблицу.
+
+Внешний сервис реализован в виде файла в формате JSON, который содержит дополнительную информацию. Для доступа к внешнему сервису также реализован отдельный [ExternalMarkMapper](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/main/java/recruitment/mappers/ExternalMarkMapper.java).
+
+## 9. Реализация слоя источников данных (JavaDB, NetBeans), unit-тестирование      
+
+Реализация слоя доступа к базе данный располагается в пакете [recruitment.mappers](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/main/java/recruitment/mappers)
+
+Используется библиотека Sql2o в качестве обертки над JDBC плюс соответствующий JDBC-коннектор для доступа к серверу MySQL.
+
+[DataMapper](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/main/java/recruitment/mappers/DataMapper.java) содержит обобщенный интерфейс для мапперов, а класc [BaseMapper](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/main/java/recruitment/mappers/BaseMapper.java) настройки для Sql2o. Каждый маппер реализует DataMapper и наследуется от BaseMapper. 
+
+Мапперы были интегрированы с репозиториями и было проведено тестирование на уже имеющихся тестах. А также были написаны отдельные [тесты](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/test/java/recruitment/mappers) для каждого из мапперов.
