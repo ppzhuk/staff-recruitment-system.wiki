@@ -168,3 +168,16 @@
 ![Job offer](https://github.com/ppzhuk/staff-recruitment-system/blob/master/diagrams/%D0%A3%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE%20%D0%BD%D0%B0%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%83%20-%20%D0%B4%D0%B8%D0%B0%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8.png)
 **Получение обратной связи**
 ![Feedback](https://github.com/ppzhuk/staff-recruitment-system/blob/master/diagrams/%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B9%20%D1%81%D0%B2%D1%8F%D0%B7%D0%B8%20-%20%D0%B4%D0%B8%D0%B0%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B0%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8.png)
+
+## 6. Проектирование слоя бизнес-логики (выбор архитектурного шаблона уровня бизнес-логики)    
+
+Для реализации слоя бизнес-логики был выбран паттерн модель предметной области. Были выделены основные сущности: Пользователь, Менеджер, Работодатель, Соискатель, Собеседование, Вакансия, Резюме, Отзыв.
+
+## 7. Реализация слоя бизнес-логики (Java, NetBeans), unit-тестирование (JUnit), вместо слоя хранения - шаблон "Репозиторий"       
+
+Реализация слоя бизнес-логики располагается в пакете [recruitment.models](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/main/java/recruitment/models) и содержит классы, описанные выше, а также методы, соответствующие каждому из классов.
+
+В качестве слоя хранения использовался паттерн репозиторий с хранением объектов в памяти, реaлизованный в пакете [recruitment.repository](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/main/java/recruitment/repository). Каждой роли соответсвует свой репозиторий, для остальных сущностей используется унифицированный [EntityRepository](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/main/java/recruitment/repository/EntityRepository.java).
+
+Для каждого класса бизнес-логики были написаны соответствующие [тесты](
+https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/test/java/recruitment/models). Отдельно тестируются [бизнес-процессы](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/test/java/recruitment/models/BusinessProcessesTests.java).
