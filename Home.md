@@ -259,6 +259,10 @@ https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/test/java/rec
 
 Слой передставления располагается в пакете [recruitment.gui](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/main/java/recruitment/gui). Данный слой описывает пользовательский интерфейс, содержит код управления элементами UI. Взаимодействие с бизнес-логикой происходит через [сервисный слой](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/main/java/recruitment/facade), представленный несколькими фасадами, которые предоставляют более высокоуровневый интерфейс взаимодействия.
 
+- Класс [LoginFacade](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/main/java/recruitment/facade/LoginFacade.java)
+- Класс [Facade](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/main/java/recruitment/facade/Facade.java)
+- Класс [FilteringFacade](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/main/java/recruitment/facade/FilteringFacade.java)
+
 ## 12. Комплексное тестирование системы   
 
 Комплексное тестирование проводилось вручную. При тестировании были выявлены и исправлены найденные ошибки реализации.
@@ -275,9 +279,7 @@ https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/test/java/rec
 Установка результата собеседования:   
 ![result](https://github.com/ppzhuk/staff-recruitment-system/blob/master/UI/4_result.png)
 
-Добавление от
-***
-зыва:   
+Добавление отзыва:   
 ![mark](https://github.com/ppzhuk/staff-recruitment-system/blob/master/UI/5_mark.png)
 
 ## Заключение
@@ -295,5 +297,4 @@ https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/test/java/rec
 - Facade (фасад) - для реализации успрощенного интерфейса доступа к бизнес-логике.       
 - Identity Field (Поле первичного ключа) - хранит первичный ключ из БД в объекте, чтобы обеспечивать соответствие между объектом и строкой в БД.           
 - Data Mappers (преобразователи данных) - для реализации доступа бизнес-логики к базе данных.         
-- Repository (Репозиотрий) - посредничает между слоем области определения и слоем хранения данных, работая, как обычная коллекция объектов области определен        
-***
+- Repository (Репозиотрий) - посредничает между слоем области определения и слоем хранения данных, работая, как обычная коллекция объектов.
