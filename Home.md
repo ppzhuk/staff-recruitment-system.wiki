@@ -190,14 +190,14 @@ https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/test/java/rec
 
 Общее соответствие между сущностями и таблицами:        
 
-Класс Person - таблица person;          
-Класс Manager - таблица manager;         
-Класс Employer - таблица employer;           
-Класс Applicant - таблица applicant;           
-Класс Mark - таблица mark;          
-Класс Resume - таблица resume и types;           
-Класс Vacancy - таблица vacancy;        
-Класс Interview - таблица interview;           
+- Класс Person - таблица person;          
+- Класс Manager - таблица manager;         
+- Класс Employer - таблица employer;           
+- Класс Applicant - таблица applicant;           
+- Класс Mark - таблица mark;          
+- Класс Resume - таблица resume и types;           
+- Класс Vacancy - таблица vacancy;        
+- Класс Interview - таблица interview;           
 
 Для корректного отображения объектов из системы в базу данных используется паттерн - Поле первичного ключа (Identity Field). Каждому объекту бизнес-логики добавлено поле ID.
 
@@ -257,3 +257,43 @@ https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/test/java/rec
 
 ## 11. Реализация слоев представления, сервисного слоя, unit-тестирование сервисного слоя
 
+Слой передставления располагается в пакете [recruitment.gui](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/main/java/recruitment/gui). Данный слой описывает пользовательский интерфейс, содержит код управления элементами UI. Взаимодействие с бизнес-логикой происходит через [сервисный слой](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/main/java/recruitment/facade), представленный несколькими фасадами, которые предоставляют более высокоуровневый интерфейс взаимодействия.
+
+## 12. Комплексное тестирование системы   
+
+Комплексное тестирование проводилось вручную. При тестировании были выявлены и исправлены найденные ошибки реализации.
+
+Менеджер входит в систему:   
+![login](https://github.com/ppzhuk/staff-recruitment-system/blob/master/UI/1_login.png)
+
+Главное окно:   
+![main](https://github.com/ppzhuk/staff-recruitment-system/blob/master/UI/2_main.png)
+
+Создание собеседования:   
+![Interview](https://github.com/ppzhuk/staff-recruitment-system/blob/master/UI/3_interview.png)
+
+Установка результата собеседования:   
+![result](https://github.com/ppzhuk/staff-recruitment-system/blob/master/UI/4_result.png)
+
+Добавление от
+***
+зыва:   
+![mark](https://github.com/ppzhuk/staff-recruitment-system/blob/master/UI/5_mark.png)
+
+## Заключение
+
+В результате получено приложение, предоставляющее собой информационную систему для кадрового агенства. Архитектура приложения представлена в виде 4 слоев:       
+
+- Слой представления данных        
+- Слой сервисов         
+- Слой бизнес-логики       
+- Слой доступа к базе данных     
+
+При проектировании использовались следующие паттерны:      
+
+- Singleton (одиночка) - для доступа к источнику данных, и реализации некоторых классов. Обеспечивает создание объекта один раз за весь цикл работы приложения.          
+- Facade (фасад) - для реализации успрощенного интерфейса доступа к бизнес-логике.       
+- Identity Field (Поле первичного ключа) - хранит первичный ключ из БД в объекте, чтобы обеспечивать соответствие между объектом и строкой в БД.           
+- Data Mappers (преобразователи данных) - для реализации доступа бизнес-логики к базе данных.         
+- Repository (Репозиотрий) - посредничает между слоем области определения и слоем хранения данных, работая, как обычная коллекция объектов области определен        
+***
