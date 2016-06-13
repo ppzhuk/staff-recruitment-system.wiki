@@ -214,3 +214,46 @@ https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/test/java/rec
 [DataMapper](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/main/java/recruitment/mappers/DataMapper.java) содержит обобщенный интерфейс для мапперов, а класc [BaseMapper](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/main/java/recruitment/mappers/BaseMapper.java) настройки для Sql2o. Каждый маппер реализует DataMapper и наследуется от BaseMapper. 
 
 Мапперы были интегрированы с репозиториями и было проведено тестирование на уже имеющихся тестах. А также были написаны отдельные [тесты](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/test/java/recruitment/mappers) для каждого из мапперов.
+
+### Реализация взаимодействия с внешними сервисами
+
+#### Экспорт данных. REST API
+
+Экспорт данных реализован через добавление к сервису REST API. Для этого использовался микрофреймоврк Spark. Реализация располагается в пакете [recruitment.services](https://github.com/ppzhuk/staff-recruitment-system/tree/master/src/main/java/recruitment/services).
+
+При получении запроса вида: `http://localhost:4567/marks`          
+Возвращается ответ с описанием оценок в JSON формате:         
+```json
+[{"id":1,"managerId":1,"evaluatedPersonId":5,"mark":5,"comment":"очень хорошо!"},
+{"id":2,"managerId":2,"evaluatedPersonId":7,"mark":3,"comment":"так себе!"},
+{"id":3,"managerId":3,"evaluatedPersonId":6,"mark":1,"comment":"ужасно!"},
+{"id":4,"managerId":1,"evaluatedPersonId":7,"mark":4},
+{"id":17,"managerId":1,"evaluatedPersonId":7,"mark":5,"comment":"NICE"}]
+```
+
+#### Импорт данных.     
+
+Для импорта данных реализован специальный маппер [ExternalMarkMapper](https://github.com/ppzhuk/staff-recruitment-system/blob/master/src/main/java/recruitment/mappers/ExternalMarkMapper.java). Если при запросе оценок репозиторий обнаруживает, что для данного пользователя они отсутствуют, то происходит обращение к внешнему сервису.
+```java
+    public List<Mark> getPersonMarks(int evaluatedPersonId) {
+        List<Mark> storedMarks = markMapper.getPersonMarks(evaluatedPersonId);
+        if (storedMarks.size() == 0) {
+            String pathToSource = "src\\main\\resources\\marks.json";
+            List<Mark> externalMarks = new ExternalMarkMapper(pathToSource).getPersonMarks(evaluatedPersonId);
+
+            System.out.println("Get marks from external storage. Count: " + externalMarks.size());
+            
+            storedMarks.addAll(externalMarks);
+        }
+        return storedMarks;
+    }
+```
+
+Для фиксирования данного факта в stdout выводится строка, сообщающая об обращении к внешнему сервису.
+
+## 10. Проектирование сервисного слоя и слоя представления: GUI (Swing), внешний сервис
+
+Для проектирования сервисного слоя используются три класса шаблона проектирования Фасад. Данный паттерн позволяет организовать общий доступ к объектам бизнес-логики. Для проектирования слоя представления используется библиотека Java Swing.
+
+## 11. Реализация слоев представления, сервисного слоя, unit-тестирование сервисного слоя
+
